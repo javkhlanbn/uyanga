@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Баярлалаа, Уянга эгч</title>
+<meta name="description" content="Уянга эгчдээ талархлын жижиг хуудас.">
+<meta property="og:title" content="Баярлалаа, Уянга эгч">
+<meta property="og:image" content="images/deel.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- ============ ГАРЦ ============ -->
+<section id="gate" aria-label="Нээх">
+  <div class="gate-inner">
+    <p class="gate-eyebrow">Уянга эгчдээ</p>
+    <h2 class="gate-title">Танд жижиг <em>бэлэг</em> байна</h2>
+    <button class="giftbox" id="openGift" aria-label="Бэлгийг нээх">
+      <span class="lid"><span class="bow"><i></i><i></i></span></span>
+      <span class="box"></span>
+    </button>
+    <p class="gate-hint">Хайрцаг дээр дарж нээгээрэй ♪ дуутай</p>
+  </div>
+</section>
+
+<!-- Хөгжим асаах/унтраах -->
+<button class="music" id="musicBtn" aria-label="Хөгжим унтраах" aria-pressed="true" hidden>
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand">Уянга</a>
+  <nav>
+    <a href="#photos">Зургууд</a>
+    <a href="#scratch">Захиа</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow reveal">Уянга эгч ээ,</p>
+      <h1 class="reveal d1"><span class="name">Баярлалаа!</span></h1>
+      <p class="lead reveal d2">
+        Таны өгсөн бэлгүүдэд чин сэтгэлээсээ баярлалаа.
+        Энэ жижиг хуудсыг танд зориулж хийлээ. Зургуудаа үзээд,
+        хамгийн сүүлд байгаа захиаг хусаж нээгээрэй.
+      </p>
+      <div class="hero-cta reveal d3">
+        <a href="#photos" class="btn btn-primary">Зургууд үзэх</a>
+        <a href="#scratch" class="btn btn-ghost">Захиа нээх</a>
+      </div>
+    </div>
+
+    <div class="hero-stack" id="heroStack" aria-hidden="true">
+      <figure class="polaroid p1" data-depth="18"><img src="images/flowers.jpg" alt=""><figcaption>цэцэг шиг</figcaption></figure>
+      <figure class="polaroid p2" data-depth="34"><img src="images/deel.jpg" alt=""><figcaption>Уянга эгч</figcaption></figure>
+      <figure class="polaroid p3" data-depth="26"><img src="images/cafe.jpg" alt=""><figcaption>кофены цаг</figcaption></figure>
+      <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="sparkle s3">✦</span>
+    </div>
+
+    <a href="#photos" class="scroll-cue" aria-label="Доош гүйлгэх"><span></span></a>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>баярлалаа</span><b>✦</b><span>thank you</span><b>✦</b><span>спасибо</span><b>✦</b><span>감사합니다</span><b>✦</b><span>merci</span><b>✦</b><span>ありがとう</span><b>✦</b><span>gracias</span><b>✦</b>
+      <span>баярлалаа</span><b>✦</b><span>thank you</span><b>✦</b><span>спасибо</span><b>✦</b><span>감사합니다</span><b>✦</b><span>merci</span><b>✦</b><span>ありがとう</span><b>✦</b><span>gracias</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- ============ СЛАЙДШОУ ============ -->
+  <section class="slideshow" id="photos">
+    <div class="section-head">
+      <p class="label reveal">Зургийн цомог</p>
+      <h2 class="reveal d1">Үргэлж <em>инээмсэглэж</em> яваарай</h2>
+    </div>
+
+    <div class="stage reveal" id="stage">
+      <figure class="slide"><img src="images/sing.jpg" alt="Тайзан дээр дуулж буй Уянга эгч"><figcaption>Тайзны гэрэлд</figcaption></figure>
+      <figure class="slide"><img src="images/flowers.jpg" alt="Цэцгийн баглаатай Уянга эгч"><figcaption>Цэцэг шиг өдөр</figcaption></figure>
+      <figure class="slide"><img src="images/deel.jpg" alt="Ягаан дээлтэй Уянга эгч" style="object-position:center 35%"><figcaption>Дээлтэй гоо</figcaption></figure>
+      <figure class="slide"><img src="images/cafe.jpg" alt="Кафед суугаа Уянга эгч" style="object-position:center 60%"><figcaption>Кофены завсарлага</figcaption></figure>
+      <figure class="slide"><img src="images/cap.jpg" alt="Малгайтай Уянга эгч"><figcaption>Инээмсэглэл</figcaption></figure>
+      <figure class="slide"><img src="images/office.jpg" alt="Ажлын өрөөнд Уянга эгч"><figcaption>Ажлын өдөр</figcaption></figure>
+      <figure class="slide"><img src="images/field.jpg" alt="Хээр талд Уянга эгч"><figcaption>Хээр талд</figcaption></figure>
+      <figure class="slide"><img src="images/smile.jpg" alt="Инээмсэглэж буй Уянга эгч" style="object-position:center 40%"><figcaption>Үргэлж инээмсэглэлтэй</figcaption></figure>
+      <figure class="slide"><img src="images/team.jpg" alt="Хамт олонтойгоо зургийн хүрээнд" style="object-position:center 55%"><figcaption>Хамт олонтойгоо</figcaption></figure>
+      <div class="stage-ui">
+        <button class="stage-btn" id="prevSlide" aria-label="Өмнөх зураг">‹</button>
+        <div class="dots" id="dots"></div>
+        <button class="stage-btn" id="nextSlide" aria-label="Дараах зураг">›</button>
+      </div>
+      <div class="progress"><i id="slideBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ============ ЗУРГИЙН ТУУЗ ============ -->
+  <section class="strips" aria-label="Бүх зураг">
+    <p class="strips-hint reveal">← чирж гүйлгээрэй · дарж томруулна →</p>
+    <div class="strip" data-dir="left">
+      <div class="strip-track">
+        <button class="tile"><img src="images/deel.jpg" alt="Ягаан дээлтэй Уянга эгч"></button>
+        <button class="tile"><img src="images/flowers.jpg" alt="Цэцгийн баглаатай Уянга эгч"></button>
+        <button class="tile"><img src="images/sing.jpg" alt="Дуулж буй Уянга эгч"></button>
+        <button class="tile"><img src="images/cafe.jpg" alt="Кафед суугаа Уянга эгч"></button>
+        <button class="tile"><img src="images/team.jpg" alt="Хамт олонтойгоо" style="object-position:center 55%"></button>
+      </div>
+    </div>
+    <div class="strip" data-dir="right">
+      <div class="strip-track">
+        <button class="tile"><img src="images/field.jpg" alt="Хээр талд Уянга эгч"></button>
+        <button class="tile"><img src="images/cap.jpg" alt="Малгайтай Уянга эгч"></button>
+        <button class="tile"><img src="images/office.jpg" alt="Ажлын өрөөнд Уянга эгч"></button>
+        <button class="tile"><img src="images/office2.jpg" alt="Компьютерийн өмнө Уянга эгч"></button>
+        <button class="tile"><img src="images/smile.jpg" alt="Инээмсэглэж буй Уянга эгч" style="object-position:center 40%"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ХУСДАГ КАРТ ============ -->
+  <section class="scratch-sec" id="scratch">
+    <div class="section-head">
+      <p class="label reveal">Хамгийн сүүлд</p>
+      <h2 class="reveal d1">Танд нэг <em>захиа</em> байна</h2>
+      <p class="sub reveal d2">Алтан хэсгийг хуруу эсвэл хулганаараа хусаад үзээрэй</p>
+    </div>
+
+    <div class="card-wrap reveal d2">
+      <div class="scratch-card" id="scratchCard">
+        <article class="note">
+          <p class="note-to">Уянга эгч ээ,</p>
+          <p>Дөрвөн өдрийн турш намайг баярлуулж, бэлэг өгсөнд тань маш их баярлалаа.
+          Таны гаргасан сэтгэл, анхаарал халамж үнэхээр сайхан санагдлаа.</p>
+          <p>Бэлэглэсэн гар халаагчийг тань өдөр бүр хэрэглэж байгаа шүү.
+          Үнэхээр хэрэгтэй, гоё бэлэг болсон. 😊</p>
+          <p>Танд эрүүл энх, аз жаргал, ажил үйлсэд тань үргэлж өндөр амжилт хүсье!</p>
+          <p class="note-sign">Баярлалаа ♡</p>
+        </article>
+        <canvas id="scratchCanvas" aria-label="Хусдаг хэсэг"></canvas>
+        <div class="scratch-hint" id="scratchHint" aria-hidden="true"><span>☝</span></div>
+      </div>
+      <button class="btn btn-ghost reveal-all" id="revealAll">Шууд харах</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Уянга эгчдээ зориулав · 2026 ♡</p>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Зураг томруулж харах" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Хаах">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Өмнөх">‹</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Дараах">›</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
